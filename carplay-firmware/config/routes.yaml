@@ -1,0 +1,38 @@
+download:
+    path: /
+    controller: App\Controller\DownloadController::index
+    methods: GET
+
+api_check_version:
+    path: /api/carplay/software/version
+    controller: App\Controller\DownloadController::checkVersion
+    methods: POST
+
+admin_login:
+    path: /admin/login
+    controller: App\Controller\Admin\SecurityController::login
+    methods: [GET, POST]
+
+admin_logout:
+    path: /admin/logout
+    methods: GET
+
+admin_software_version_index:
+    path: /admin
+    controller: App\Controller\Admin\SoftwareVersionController::index
+    methods: GET
+
+admin_software_version_new:
+    path: /admin/new
+    controller: App\Controller\Admin\SoftwareVersionController::new
+    methods: [GET, POST]
+
+admin_software_version_edit:
+    path: /admin/{id}/edit
+    controller: App\Controller\Admin\SoftwareVersionController::edit
+    methods: [GET, POST]
+
+admin_software_version_delete:
+    path: /admin/{id}/delete
+    controller: App\Controller\Admin\SoftwareVersionController::delete
+    methods: POST

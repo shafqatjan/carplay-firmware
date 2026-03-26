@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} – Admin{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">{{ title }}</div>
+            <div class="card-body">
+
+                <div class="alert alert-info">
+                    <strong>Tips:</strong>
+                    <ul class="mb-0">
+                        <li>The <strong>product name</strong> determines whether this is an LCI entry and what hardware type it is — you don't need to set those separately.</li>
+                        <li>Enter the <strong>system version without a leading "v"</strong>, e.g. <code>3.3.7.mmipri.c</code>.</li>
+                        <li>For the <strong>latest version</strong>, tick "Latest" and leave all download links empty.</li>
+                        <li><strong>CIC</strong> hardware only uses the ST link. <strong>NBT/EVO</strong> use the GD link.</li>
+                    </ul>
+                </div>
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'needs-validation'}}) }}
+
+                <div class="mb-3">
+                    {{ form_label(form.name) }}
+                    {{ form_widget(form.name) }}
+                    {{ form_errors(form.name) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.systemVersion) }}
+                    {{ form_widget(form.systemVersion) }}
+                    {{ form_help(form.systemVersion) }}
+                    {{ form_errors(form.systemVersion) }}
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{ form_widget(form.latest) }}
+                    {{ form_label(form.latest) }}
+                </div>
+
+                <hr>
+                <p class="text-muted small mb-2">Leave download links blank if this is the latest version.</p>
+
+                <div class="mb-3">
+                    {{ form_label(form.link) }}
+                    {{ form_widget(form.link) }}
+                    {{ form_errors(form.link) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.st) }}
+                    {{ form_widget(form.st) }}
+                    {{ form_errors(form.st) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.gd) }}
+                    {{ form_widget(form.gd) }}
+                    {{ form_errors(form.gd) }}
+                </div>
+
+                {# Hidden fields — derived automatically from product name, but kept in form for override #}
+                <div class="d-none">
+                    {{ form_widget(form.isLci) }}
+                    {{ form_widget(form.lciHwType) }}
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a href="{{ path('admin_software_version_index') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
